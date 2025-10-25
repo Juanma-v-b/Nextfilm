@@ -1,0 +1,520 @@
+
+/* Category Sections */
+.mi-lista-container {
+  color: white;
+  /* background-color: #181818; */
+  background-color: #000;
+  padding: 120px 4% 0;
+  min-height: 100vh;
+
+
+  .no-elements{
+    margin-top: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0px solid red;
+    gap: 1rem;
+    color: #a7a4a4;
+
+      h2{
+        font-size: 30px;
+        margin: 0;
+      }
+
+      mat-icon{
+        width: 100px;
+        height: 100px;
+        font-size: 100px;
+      }
+  }
+
+
+  .category-header {
+    /* position: absolute; */
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* margin-top: 15px; */
+
+    .category-title {
+      font-size: 1.5rem;
+      font-weight: 500;
+      padding: 0 !important;
+      margin-bottom: 10px !important;
+    }
+
+    .see-all {
+      color: #e50914;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: #f40612;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .movie-carousel {
+    position: relative;
+
+    .carousel-arrow {
+      position: absolute;
+      top: 4%;
+      /* transform: translateY(-7%); */
+      width: 40px;
+      height: 75%;
+      background-color: rgba(20, 20, 20, 0.7);
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      opacity: 0;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      &.prev {
+        left: 0;
+        border-radius: 0 4px 4px 0;
+      }
+
+      &.next {
+        right: 0;
+        border-radius: 4px 0 0 4px;
+      }
+    }
+
+    &:hover .carousel-arrow {
+      opacity: 1;
+    }
+  }
+
+  .movie-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px 0;
+    scrollbar-width: none; /* Firefox */
+
+
+    &::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+    }
+  }
+
+  .movie-card {
+    flex: 0 0 auto;
+    width: 220px;
+    transition: transform 0.3s ease;
+    position: relative;
+
+    &:hover {
+      transform: scale(1.05);
+      z-index: 3;
+    }
+
+    .card-image {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-bottom: 150%;
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+
+      img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .card-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0) 100%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 15px;
+
+        .play-button {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          background-color: rgba(255, 255, 255, 0.9);
+          border: none;
+          color: #141414;
+          font-size: 1.2rem;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.3s ease;
+          opacity: 0;
+          transform: translate(-50%, -50%) scale(0.8);
+
+          &:hover {
+            background-color: white;
+            transform: translate(-50%, -50%) scale(1.1);
+          }
+        }
+
+        .card-details {
+          transform: translateY(20px);
+          transition: transform 0.3s ease;
+
+          h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+          }
+
+          .meta {
+            display: flex;
+            gap: 10px;
+            font-size: 0.8rem;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.8);
+          }
+
+          .genres {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            font-size: 0.7rem;
+
+            span {
+              background-color: rgba(255, 255, 255, 0.1);
+              padding: 2px 5px;
+              border-radius: 3px;
+            }
+          }
+        }
+
+        .card-actions {
+          display: flex;
+          justify-content: flex-end;
+          gap: 10px;
+          margin-top: 15px;
+          transform: translateY(20px);
+          transition: transform 0.3s ease;
+
+          .action-button {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: rgba(20, 20, 20, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:hover {
+              background-color: rgba(255, 255, 255, 0.2);
+              transform: scale(1.1);
+            }
+          }
+        }
+      }
+    }
+
+    .card-info {
+      padding: 10px 5px;
+
+      .title {
+        font-size: 0.9rem;
+        margin-bottom: 3px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .meta {
+        display: flex;
+        gap: 10px;
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.7);
+      }
+    }
+
+    &:hover {
+      .card-overlay {
+        opacity: 1;
+
+        .play-button {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+
+        .card-details, .card-actions {
+          transform: translateY(0);
+        }
+      }
+
+      .card-image img {
+        transform: scale(1.1);
+      }
+
+    }
+
+    .mi-lista-add{
+        position: absolute;
+        z-index: 998;
+        bottom: -90px;
+        left: 0;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 300ms ease;
+        gap: 10px;
+        padding: 25px 0 20px 0;
+        border: 0px solid rgba(255, 0, 0, 0.2);
+        background: linear-gradient(to bottom,
+        rgba(0, 0, 0, 0) 5%,
+        rgba(0, 0, 0, 0.7) 20%,
+        rgba(0, 0, 0, 0.9) 100%);
+
+
+
+        &:hover{
+          position: absolute;
+          transition: none !important;
+          transform: none !important;
+          bottom: 0px !important;
+        }
+
+      }
+
+      .card-link-icon{
+        width: 50px;
+        height: 50px;
+        display: grid;
+        place-content: center;
+        border: 2px solid rgba(255, 255, 255, 1);
+        border-radius: 50px;
+        transition: all 300ms ease;
+
+        &:hover{
+          background-color: white;
+          color: red;
+          transition: all 300ms ease;
+        }
+
+      }
+
+      img:hover ~ .mi-lista-add{
+        bottom: 0px;
+        transition: bottom 300ms ease !important;
+      }
+  }
+}
+
+
+
+
+
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .hero-carousel {
+    height: 70vh;
+
+    .hero-slide .hero-content {
+      max-width: 60%;
+
+      .hero-title {
+        font-size: 2.8rem;
+      }
+    }
+  }
+
+  .nav-dot{
+    display: none;
+  }
+
+  .carousel-arrow{
+      top: 48px;
+      transform: translateY(-0.2%);
+      width: 40px;
+  }
+
+}
+
+@media (max-width: 768px) {
+  .hero-carousel {
+    height: 60vh;
+
+    .hero-slide .hero-content {
+      max-width: 80%;
+
+      .hero-title {
+        font-size: 2.2rem;
+      }
+
+      /* .hero-description {
+        font-size: 1rem;
+      } */
+
+      .hero-description{
+        display: none !important;
+      }
+    }
+
+  }
+
+.mi-lista-container .movie-card {
+    width: 180px;
+  }
+
+  .featured-banner {
+    flex-direction: column;
+    text-align: center;
+
+    .banner-content {
+      max-width: 100%;
+      margin-bottom: 20px;
+    }
+  }
+
+    .carousel-arrow {
+      top: 10px !important;
+      width: 40px;
+      font-size: 1.2rem;
+    }
+
+
+}
+
+@media (max-width: 480px) {
+  .hero-carousel {
+    height: 80vh;
+
+    .hero-slide .hero-content {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+
+      .hero-title {
+        font-size: 1.8rem;
+        margin: 0.5rem 0;
+        line-height: normal;
+
+      }
+
+      .hero-meta {
+        font-size: 0.9rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        gap: 10px;
+
+        button {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    }
+  }
+
+    .mi-lista-container .movie-card {
+      /* width: 110px; */
+    width: 130px;
+    }
+
+     .carousel-arrow {
+      top: 10px !important;
+      height: 72% !important;
+    }
+
+        /* Evita eventos de Hover en Móviles */
+
+      .mi-lista-add{
+        display: none !important;
+      }
+
+       .card-image img {
+        transform: none !important;
+
+        mask-image: radial-gradient(
+          circle at top right,
+          transparent 1%,
+          #000 45%
+        );
+
+        -webkit-mask-image: radial-gradient(
+          circle at top right,
+          transparent 1%,
+          #000 45%
+        );
+      }
+
+       .movie-card:hover {
+          transform: none !important;
+      }
+
+      /* Card Mobile Menu */
+      .card-mobile-menu{
+        position: absolute;
+        top: 0;
+        right: 0px;
+        width: 35px;
+        height: 35px;
+        z-index: 998;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 0px solid red;
+
+
+
+        mat-icon{
+          font-size: 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+      }
+
+      /* Los estilos del menu siguen viendose por defecto blanco, el fondo no me deja cambiarlo */
+
+        .card-mobile-menu-options {
+          background-color: #141414 !important;
+          color: red !important;
+
+          button{
+            background-color: blue !important;
+          }
+        }
+}
+

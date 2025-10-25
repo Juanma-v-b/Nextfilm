@@ -1,0 +1,14 @@
+.series-container {
+  color: white;
+  /* background-color: #181818; */
+  background-color: #000;
+  padding-top: 100px;
+}
+
+
+/* Footer */
+#footer{
+  /* height: 30vh; */
+  width: 100%;
+  margin: 0;
+}

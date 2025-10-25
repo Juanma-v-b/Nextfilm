@@ -1,0 +1,119 @@
+<div class="home-container">
+  <!-- Hero Carousel -->
+  <section class="hero-carousel">
+    <div
+      *ngFor="let movie of popularTV; let i = index; trackBy: trackByMovieId"
+    >
+      <div
+        class="hero-slide"
+        *ngIf="movie"
+        [class.active]="i === currentSlideIndex"
+       [style.background-image]="
+        'linear-gradient(' + (isSmallScreen ? 'to top' : 'to right') +
+        ', rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0.1) 100%), url(' +
+        'https://image.tmdb.org/t/p/original' +
+        (isXSmallScreen ? movie.poster_path : movie.backdrop_path ) +
+        ')' ">
+        <div class="hero-content">
+          <h1 class="hero-title">{{ movie.name }}</h1>
+          <div class="hero-meta">
+            <span class="rating"
+              >★ {{ movie.vote_average | number : "1.1-1" }}</span
+            >
+            <span class="date">{{ movie.first_air_date | date : "dd-MM-yyyy" }}</span>
+          </div>
+          <p class="hero-description">{{ movie.overview }}</p>
+          <div class="hero-actions">
+            <!-- <button class="play-button" [routerLink]="['/trailer/', movie.id]"> -->
+            <button class="play-button" (click)="sendData(getTitle(movie), movie.id)">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="icon"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              Ver Trailer
+            </button>
+            <button class="info-button" [routerLink]="['/detalles/', movie.id, getTitle(movie)]">
+              <svg
+                class="icon"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+              Información
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-nav">
+      <button
+        class="nav-dot"
+        *ngFor="let movie of recentMovies; let i = index"
+        [class.active]="i === currentSlideIndex"
+        (click)="goToSlide(i)"
+      ></button>
+    </div>
+
+    <button class="carousel-arrow prev" (click)="prevSlide()">
+      <mat-icon>arrow_back_ios</mat-icon>
+    </button>
+    <button class="carousel-arrow next" (click)="nextSlide()">
+      <mat-icon>arrow_forward_ios</mat-icon>
+    </button>
+  </section>
+
+  <app-carousel id="first-collection"
+    [title]="collectionSections[0].title"
+    [collection]="collectionSections[0].collection"
+    [isMovie]="collectionSections[0].isMovie"
+  />
+
+
+<!-- Espaciador invisible -->
+<div class="space"></div>
+
+  <app-carousel class="second-collection"
+    [title]="collectionSections[1].title"
+    [collection]="collectionSections[1].collection"
+    [isMovie]="collectionSections[1].isMovie"
+  />
+
+  <app-carousel
+    [title]="collectionSections[2].title"
+    [collection]="collectionSections[2].collection"
+    [isMovie]="collectionSections[2].isMovie"
+  />
+
+  <app-carousel
+    [title]="collectionSections[3].title"
+    [collection]="collectionSections[3].collection"
+    [isMovie]="collectionSections[3].isMovie"
+  />
+
+  <app-carousel
+    [title]="collectionSections[4].title"
+    [collection]="collectionSections[4].collection"
+    [isMovie]="collectionSections[4].isMovie"
+  />
+
+  <div id="footer">
+    <app-footer />
+  </div>
+
+</div>

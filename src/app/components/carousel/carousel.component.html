@@ -1,0 +1,169 @@
+<section class="category-section">
+  <div class="category-header">
+    <h2 class="category-title">{{ title }}</h2>
+  </div>
+
+  <div class="movie-carousel">
+    <button class="carousel-arrow prev" (click)="scrollCategory(-1)">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        height="24px"
+        viewBox="0 -960 960 960"
+        width="24px"
+        fill="#ffffff"
+      >
+        <path d="M400-80 0-480l400-400 71 71-329 329 329 329-71 71Z" />
+      </svg>
+    </button>
+
+    <div #carouselTrending class="movie-grid" id="carousel_trending">
+      <div
+        class="movie-card"
+        *ngFor="let item of collection; trackBy: trackByMovieId"
+      >
+        <div class="card-image">
+
+          <!-- Menu Móvil -->
+
+          <button mat-icon-button class="card-mobile-menu" [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+
+          <mat-menu #menu="matMenu" class="card-mobile-menu-options">
+            <button mat-menu-item
+            (click)="sendData(getType(item), item.id)">
+              <mat-icon>play_arrow</mat-icon>
+              <span>Ver Trailer</span>
+            </button>
+            <button mat-menu-item (click)="navigate('detalles', item)">
+              <mat-icon>info_i</mat-icon>
+              <span>Información</span>
+            </button>
+
+            @if(isInFavorite(item)){
+              <button mat-menu-item (click)="navigate('mi-lista', item)">
+                <mat-icon>check</mat-icon>
+                <span>Quitar de mi lista</span>
+              </button>
+            }@else {
+              <button mat-menu-item (click)="navigate('mi-lista', item)">
+                <mat-icon>add</mat-icon>
+                <span>Añadir a mi lista</span>
+              </button>
+            }
+
+          </mat-menu>
+
+          <!-- Fin Menu Móvil -->
+
+          <img
+            [src]="
+              item.poster_path
+                ? 'https://image.tmdb.org/t/p/w500' + item.poster_path
+                : ''
+            "
+            [alt]="getTitle(item)"
+            [routerLink]="['/detalles/', item.id, getType(item)]"
+          />
+          <div class="mi-lista-add">
+            <div
+              class="card-link-icon"
+              (click)="sendData(getType(item), item.id)"
+              mat-raised-button
+              #tooltip="matTooltip"
+              matTooltip="Ver Trailer"
+              matTooltipPosition="above"
+              matTooltipHideDelay="0"
+              aria-label="Button that displays a tooltip that hides when scrolled out of the container"
+            >
+              <mat-icon
+                aria-hidden="false"
+                aria-label="Example home icon"
+                fontIcon="play_arrow"
+              >
+              </mat-icon>
+            </div>
+
+            <div
+              class="card-link-icon"
+              (click)="navigate('detalles', item)"
+              mat-raised-button
+              #tooltip="matTooltip"
+              matTooltip="Información"
+              matTooltipPosition="above"
+              matTooltipHideDelay="0"
+              aria-label="Button that displays a tooltip that hides when scrolled out of the container"
+            >
+              <mat-icon
+                aria-hidden="false"
+                aria-label="Example home icon"
+                fontIcon="info_i"
+              >
+              </mat-icon>
+            </div>
+
+            @if(isInFavorite(item)){
+            <div
+              class="card-link-icon"
+              (click)="navigate('mi-lista', item)"
+              mat-raised-button
+              #tooltip="matTooltip"
+              matTooltip="Quitar a Mi lista"
+              matTooltipPosition="above"
+              matTooltipHideDelay="0"
+              aria-label="Button that displays a tooltip that hides when scrolled out of the container"
+            >
+              <mat-icon
+                aria-hidden="false"
+                aria-label="Example home icon"
+                fontIcon="check"
+              >
+              </mat-icon>
+            </div>
+            }@else {
+            <div
+              class="card-link-icon"
+              (click)="navigate('mi-lista', item)"
+              mat-raised-button
+              #tooltip="matTooltip"
+              matTooltip="Añadir a Mi lista"
+              matTooltipPosition="above"
+              matTooltipHideDelay="0"
+              aria-label="Button that displays a tooltip that hides when scrolled out of the container"
+            >
+              <mat-icon
+                aria-hidden="false"
+                aria-label="Example home icon"
+                fontIcon="add"
+              >
+              </mat-icon>
+            </div>
+            }
+
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="title">
+            {{ getTitle(item) }}
+          </h3>
+          <div class="meta">
+            <span>{{ item.vote_average | number : "1.1-1" }} ★</span>
+            <span>{{ getDate(item) | date : "yyyy" }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-arrow next" (click)="scrollCategory(1)">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        height="24px"
+        viewBox="0 -960 960 960"
+        width="24px"
+        fill="#ffffff"
+      >
+        <path d="m321-80-71-71 329-329-329-329 71-71 400 400L321-80Z" />
+      </svg>
+    </button>
+  </div>
+</section>

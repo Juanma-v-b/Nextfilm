@@ -1,0 +1,174 @@
+
+<div class="cartelera">
+
+<div class="aside">
+  <div class="offcanvas offcanvas-end text-light" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="offcanvasExampleLabel"></h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <h2>Filtrar</h2>
+      <div>
+        Encuentra tus peliculas favoritas, filtrando por Géneros, Rating, Titulo, Fecha de Estreno...
+      </div>
+      <div class="dropdown mt-3">
+
+        <!-- Búsqueda por Título -->
+        <mat-accordion>
+          <mat-expansion-panel
+          (opened)="panelOpenState = true"
+          (closed)="panelOpenState = false">
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                Título
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+
+            <mat-form-field appearance="outline" color="warn">
+              <mat-label>Buscar título</mat-label>
+              <input #searchInput type="text" class="search-title" matInput placeholder="Ej: Thunderbolts">
+              <mat-icon matSuffix>search</mat-icon>
+            </mat-form-field>
+          </mat-expansion-panel>
+        </mat-accordion>
+
+        <!-- Géneros -->
+        <mat-accordion>
+          <mat-expansion-panel
+          (opened)="panelOpenState = true"
+          (closed)="panelOpenState = false">
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                Género
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <mat-chip-listbox class="mat-mdc-chip-set-stacked" aria-label="Color selection">
+              <mat-chip-option id="chip" color="warn"
+              [selected]="currentGenreId === undefined"
+                (click)="onGenreChange()">
+                  Todos
+                </mat-chip-option>
+              @for (genre of genres; track genre) {
+                <mat-chip-option id="chip" color="warn"
+                [selected]="currentGenreId === genre.id"
+                (click)="onGenreChange(genre.id)">
+                  {{genre.name}}
+                </mat-chip-option>
+              }
+            </mat-chip-listbox>
+          </mat-expansion-panel>
+        </mat-accordion>
+
+        <!-- Rating -->
+        <mat-accordion>
+          <mat-expansion-panel
+          (opened)="panelOpenState = true"
+          (closed)="panelOpenState = false">
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                Rating
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="cont-mat-slider">
+              <mat-icon fontIcon="star"></mat-icon>
+              <mat-slider
+                min="0"
+                max="10"
+                step="0.5"
+                showTickMarks
+                discrete
+                color="warn"
+                >
+                <input
+                [(ngModel)]="minValue"
+                (input)="onRatingChange()"
+                  matSliderStartThumb>
+                <input
+                [(ngModel)]="maxValue"
+                (input)="onRatingChange()"
+                matSliderEndThumb>
+              </mat-slider>
+              <p>Rango: {{ minValue }} - {{ maxValue }}</p>
+            </div>
+
+          </mat-expansion-panel>
+        </mat-accordion>
+
+        <!-- Reset -->
+        <div class="cont-reset">
+          <button (click)="resetFilter()" color="warn" id="btn-reset" class="btn btn-primary" type="button">
+            Reset
+          <!-- <mat-icon>refresh</mat-icon> -->
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="container">
+    <h1 class="title">
+      <span class="title-highlight">CARTELERA </span>
+      <span class="title-sub">DE ESTRENOS</span>
+      <div class="title-underline"></div>
+    </h1>
+
+    <div class="cont-canvas-btn">
+      <button id="canvas-btn" class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
+        Filtros
+      </button>
+    </div>
+
+
+    @if(isMovies){
+
+      <h2>{{filteredMovies.length}} resultados</h2>
+
+      <div class="movies">
+        <div *ngFor="let movie of filteredMovies" class="movie">
+          <div class="overlay-base"></div>
+          <div class="overlay-hover"></div>
+
+          <div class="image-container">
+            <img
+              [src]="'https://image.tmdb.org/t/p/original' + movie.poster_path"
+              alt="{{movie.original_title}}"
+              class="movie-image"
+              *ngIf="movie.poster_path">
+            <div *ngIf="!movie.poster_path" class="no-poster">
+              <span>POSTER NO DISPONIBLE</span>
+            </div>
+          </div>
+
+          <div class="movie-info">
+            <h3>{{movie.title}}</h3>
+            <div class="release-date">
+              <span class="label">ESTRENO</span>
+              {{movie.release_date | date}}
+            </div>
+            <p>{{movie.overview || 'Descripción no disponible'}}</p>
+
+            <div class="actions">
+              <button class="btn reservar">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" height="24px" width="24px" viewBox="0 -960 960 960"  fill="#fff"><path d="m368-320 112-84 110 84-42-136 112-88H524l-44-136-44 136H300l110 88-42 136ZM160-160q-33 0-56.5-23.5T80-240v-135q0-11 7-19t18-10q24-8 39.5-29t15.5-47q0-26-15.5-47T105-556q-11-2-18-10t-7-19v-135q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v135q0 11-7 19t-18 10q-24 8-39.5 29T800-480q0 26 15.5 47t39.5 29q11 2 18 10t7 19v135q0 33-23.5 56.5T800-160H160Zm0-80h640v-102q-37-22-58.5-58.5T720-480q0-43 21.5-79.5T800-618v-102H160v102q37 22 58.5 58.5T240-480q0 43-21.5 79.5T160-342v102Zm320-240Z"/></svg>
+                Reserva
+              </button>
+              <button [routerLink]="['/detalles/', movie.id]" class="btn detalles">
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                Detalles
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }@else {
+      <h2 class="no-results">No hay resultados</h2>
+    }
+
+
+  </div>
+</div>

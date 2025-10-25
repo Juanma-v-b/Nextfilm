@@ -1,0 +1,160 @@
+<nav
+  class="navbar"
+  [ngClass]="{
+    navbar: true,
+    scrolled: isScrolled || !isHomePage,
+    transparent: !isScrolled && isHomePage
+  }"
+>
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <a [routerLink]="['/']" class="logo-link">
+        <span class="logo">
+          <!-- <img src="../../../assets/netflix-2015-logo.svg" alt="netflix-logo"> -->
+          Nextfilm
+        </span>
+      </a>
+    </div>
+
+    <div class="navbar-menu">
+      <a
+        class="nav-link"
+        *ngFor="let link of links"
+        [routerLink]="[link.route]"
+      >
+        {{ link.name }}
+      </a>
+    </div>
+    <div class="navbar-actions">
+      <!-- Search Bar -->
+      <div class="search-bar" [class.focused]="isSearchFocused">
+        <!-- <mat-icon>search</mat-icon> -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="2.5"
+          stroke="#8d8d8d"
+          class="search-icon"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
+          />
+        </svg>
+
+        <input
+          type="text"
+          name="search"
+          id="search"
+          (focus)="isSearchFocused = true"
+          (blur)="isSearchFocused = false"
+          #searchInput
+          (keyup.enter)="search(searchInput.value)"
+          autocomplete="off"
+          placeholder="¿Qué estás buscando?"
+        />
+      </div>
+    </div>
+
+    <div id="hamburguer" (click)="toggleMenu()">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        height="30px"
+        width="30px"
+        viewBox="0 -960 960 960"
+        fill="#ffffff"
+      >
+        <path
+          d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+        />
+      </svg>
+    </div>
+
+    @if(isMenuMobile){
+    <div
+      class="navbar-mobile"
+      [ngClass]="{
+        'navbar': true,
+
+      }"
+    >
+      <div class="navbar-menu-mobile">
+        <a
+          class="nav-link"
+          (click)="toggleMenu()"
+          *ngFor="let link of links"
+          [routerLink]="[link.route]"
+        >
+          {{ link.name }}
+        </a>
+      </div>
+
+       <div class="search-bar-mobile" [class.focused]="isSearchFocused">
+        <!-- <mat-icon>search</mat-icon> -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="2.5"
+          stroke="#8d8d8d"
+          class="search-icon"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
+          />
+        </svg>
+
+        <input
+          type="text"
+          name="search"
+          id="search"
+          (focus)="isSearchFocused = true"
+          (blur)="isSearchFocused = false"
+          #searchInput
+          (keyup.enter)="search(searchInput.value); toggleMenu()"
+          autocomplete="off"
+          placeholder="¿Qué estás buscando?"
+        />
+      </div>
+
+      <div class="navbar-actions-mobile" style="display: none;">
+        <div class="profile-menu">
+          <div class="profile-avatar">
+            <img
+              id="profile-icon-menu"
+              (click)="editAvatarOption()"
+              [src]="iconSelectedUrl"
+              alt="profile icon"
+            />
+
+            <div id="profile-settings-menu">
+              <div id="avatar-collection-menu" *ngIf="isAvatarCollectionOpen">
+                <mat-icon
+                  (click)="toggleAvatarCollection()"
+                  id="close-avatar-collecion"
+                  aria-hidden="false"
+                  aria-label="Example home icon"
+                  fontIcon="close"
+                >
+                </mat-icon>
+                <img
+                  *ngFor="let avatar of profileIconsUrl"
+                  (click)="changeAvatar($event); editAvatarOption()"
+                  class="img-avatar"
+                  [id]="avatar.id"
+                  [src]="avatar.url"
+                  alt="avatar"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</nav>

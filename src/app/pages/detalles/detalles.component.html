@@ -1,0 +1,111 @@
+<div class="movie-details">
+  <!-- Poster -->
+  <!-- <div class="poster-section">
+    <div class="poster-wrapper">
+      <img
+        [src]="'https://image.tmdb.org/t/p/original' + pelicula?.backdrop_path"
+        alt="{{ pelicula?.original_title }}"
+        class="poster-img"
+        *ngIf="pelicula?.backdrop_path"
+      />
+      <div *ngIf="!pelicula?.backdrop_path" class="poster-placeholder">
+        <span>POSTER NO DISPONIBLE</span>
+      </div>
+    </div>
+  </div> -->
+
+  <div class="poster-section">
+    <mat-icon
+    (click)="sendData(getType(pelicula), pelicula.id)">
+    play_circle
+  </mat-icon>
+    <div class="poster-wrapper">
+      <img
+        *ngIf="pelicula?.backdrop_path"
+        [src]="'https://image.tmdb.org/t/p/original' + pelicula.backdrop_path"
+        class="poster-img"
+      />
+      <div *ngIf="!pelicula?.backdrop_path" class="poster-placeholder">
+        <span>POSTER NO DISPONIBLE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detalles -->
+  <div class="details-section">
+    <div class="title-group">
+      <h2 class="title">{{ getTitle(pelicula) }}</h2>
+      <div class="rating">
+        <svg class="star-icon" viewBox="0 0 20 20" fill="currentColor">
+          <path
+            d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+          />
+        </svg>
+        <span class="rating-number">{{
+          pelicula?.vote_average | number : "1.1-1"
+        }}</span>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="duration">
+        @if(isMovie){
+        <span>{{ pelicula?.runtime }} Minutos</span>
+        }@else {
+        <span>{{ pelicula?.number_of_seasons }} Temporadas</span>
+        <span>•</span>
+        <span>{{ pelicula?.number_of_episodes }} Capítulos</span>
+        }
+      </div>
+
+      <div class="genres">
+        <span
+          class="genre"
+          *ngFor="let genre of pelicula?.genres; let last = last"
+        >
+          {{ genre.name }}
+        </span>
+      </div>
+    </div>
+    <!-- <h3 class="tagname" *ngIf="pelicula?.tagline" >"{{ pelicula?.tagline }}"</h3> -->
+    <h3 class="tagname">{{ pelicula?.tagline }}</h3>
+    <h3 class="description">{{ pelicula?.overview }}</h3>
+
+    <!-- <div class="year">
+          @if(isMovie){
+          <span class="year"
+            >{{ pelicula?.release_date | date : "yyyy" }}</span
+          >
+          }@else {
+          <span class="year"
+            >{{ pelicula?.first_air_date | date : "yyyy" }}</span
+          >
+          }
+        </div> -->
+
+    <br />
+    <br />
+    <h2 class="h2-credits">Reparto</h2>
+      <div class="credits-cont">
+        <div class="credits" *ngFor="let cast of credits">
+          <img
+            [src]="cast.profile_path ? endpointUrl + cast.profile_path : 'assets/no-image.jpg'"
+            alt="Foto de {{ cast.name }}"
+          />
+          <div class="names">
+            <h3 class="character-name">
+              {{ cast.character }}
+            </h3>
+            <h3 class="original-name">
+              {{ cast.original_name }}
+            </h3>
+          </div>
+        </div>
+      </div>
+
+  </div>
+
+<div id="footer">
+  <app-footer />
+</div>
+
+</div>

@@ -1,0 +1,51 @@
+<!--   *ngIf="isModalActive" -->
+   <!-- *ngIf="isSmallVersion" -->
+<!--
+<div
+  class="modal-overlay"
+  *ngIf="isModalActive"
+  (click)="setActiveClass('modal-sm')"
+></div> -->
+
+
+<div
+  class="modal-container"
+  *ngIf="isModalActive"
+  #modal
+  [ngStyle]="{ top: top + 'px', left: left + 'px' }"
+  [ngClass]="activeClass"
+>
+  <div class="video-wrapper">
+    <!-- Esta barra será la zona de arrastre -->
+    <div class="menu" (mousedown)="startDrag($event)" >
+      <div class="min option" (click)="setActiveClass('modal-sm')"
+        *ngIf="!isMobile && activeClass !== 'modal-sm'">
+        <mat-icon>horizontal_rule</mat-icon>
+      </div>
+      <div class="max option" (click)="setActiveClass('modal-md')"
+      *ngIf="!isMobile && activeClass === 'modal-sm'">
+        <mat-icon>crop_free</mat-icon>
+      </div>
+      <div class="close option" (click)="closeModal()">
+        <mat-icon>close</mat-icon>
+      </div>
+    </div>
+
+   @if(errorMessage === "error"){
+     <div class="no-video">
+      Video no disponible
+     </div>
+   }@else {
+     <iframe
+      *ngIf="selectedVideo"
+      [src]="safeVideoUrl"
+      class="video-frame"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+   }
+
+  </div>
+</div>
+
